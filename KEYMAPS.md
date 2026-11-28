@@ -58,14 +58,16 @@ A quick reference guide for your terminal-based IDE setup.
 
 | Shortcut | VS Code Equivalent | What it does |
 | :--- | :--- | :--- |
-| <kbd>Ctrl</kbd> + <kbd>`</kbd> | `Ctrl + \`` | **Toggle bottom integrated terminal** |
-| <kbd>Ctrl</kbd> + <kbd>j</kbd> | `Ctrl + J` | Toggle bottom terminal |
-| `<Space>` + `tf` | Terminal | Open floating terminal window |
+| <kbd>Alt</kbd> + <kbd>t</kbd> or <kbd>Ctrl</kbd> + <kbd>`</kbd> | `Ctrl + \`` / `Ctrl + J` | **Toggle Open / Hide Terminal** (works anywhere) |
+| `<Space>` + `t` | `Ctrl + \`` | Toggle Open / Hide Terminal |
+| <kbd>Ctrl</kbd> + <kbd>k</kbd> | Focus Editor | **Jump from Terminal UP to Editor** (keeps terminal open!) |
+| <kbd>Ctrl</kbd> + <kbd>j</kbd> | Focus Terminal | **Jump from Editor DOWN to Terminal** |
+| <kbd>Esc</kbd> <kbd>Esc</kbd> | Terminal Normal Mode | Exit terminal typing mode to scroll & copy text |
+| `<Space>` + `tf` | Terminal Float | Open floating terminal window |
 | <kbd>Tab</kbd> | Next Tab | Switch to **next open tab** |
 | <kbd>Shift</kbd> + <kbd>Tab</kbd> | Prev Tab | Switch to **previous open tab** |
 | <kbd>Ctrl</kbd> + <kbd>h</kbd> | Switch pane | Move cursor to **left window** (e.g. into file tree) |
 | <kbd>Ctrl</kbd> + <kbd>l</kbd> | Switch pane | Move cursor to **right window** (e.g. into editor) |
-| <kbd>Ctrl</kbd> + <kbd>j</kbd> / <kbd>k</kbd> | Switch pane | Move cursor to bottom / top window |
 | `<Space>` + `wv` | Split Editor | Split window vertically |
 | `<Space>` + `ws` | Split Editor | Split window horizontally |
 

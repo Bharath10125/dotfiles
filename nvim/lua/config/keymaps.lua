@@ -31,16 +31,24 @@ keymap("n", "<leader>e", "<cmd>Neotree toggle<cr>", { desc = "Toggle File Explor
 keymap("n", "<leader>E", "<cmd>Neotree reveal<cr>", { desc = "Reveal file in Explorer" })
 keymap("n", "<leader>o", "<cmd>Oil<cr>", { desc = "Open Oil file manager" })
 
--- Toggle Terminal (Ctrl+` or Ctrl+j or Space+t)
-keymap({ "n", "t" }, "<C-`>", "<cmd>ToggleTerm<cr>", { desc = "Toggle Terminal" })
-keymap({ "n", "t" }, "<C-j>", "<cmd>ToggleTerm<cr>", { desc = "Toggle Terminal" })
-keymap("n", "<leader>t", "<cmd>ToggleTerm<cr>", { desc = "Toggle Terminal" })
+-- Toggle (Open / Hide) Terminal
+-- Alt+t or Ctrl+` works in Normal, Insert, and Terminal modes!
+keymap({ "n", "t", "i" }, "<A-t>", "<cmd>ToggleTerm<cr>", { desc = "Toggle (Open/Hide) Terminal" })
+keymap({ "n", "t" }, "<C-`>", "<cmd>ToggleTerm<cr>", { desc = "Toggle (Open/Hide) Terminal" })
+keymap({ "n", "t" }, "<C-~>", "<cmd>ToggleTerm<cr>", { desc = "Toggle (Open/Hide) Terminal" })
+keymap("n", "<leader>t", "<cmd>ToggleTerm<cr>", { desc = "Toggle (Open/Hide) Terminal" })
 keymap("n", "<leader>tf", "<cmd>ToggleTerm direction=float<cr>", { desc = "Floating Terminal" })
 keymap("n", "<leader>th", "<cmd>ToggleTerm direction=horizontal<cr>", { desc = "Horizontal Terminal" })
 keymap("n", "<leader>tv", "<cmd>ToggleTerm direction=vertical size=60<cr>", { desc = "Vertical Terminal" })
 
--- Terminal mode: easily escape terminal insert mode with Esc or Ctrl+\ Ctrl+N
-keymap("t", "<Esc><Esc>", [[<C-\><C-n>]], { desc = "Exit terminal mode" })
+-- Switch focus from Terminal to Editor/Splits without closing it
+keymap("t", "<C-k>", [[<Cmd>wincmd k<CR>]], { desc = "Focus editor (top window)" })
+keymap("t", "<C-h>", [[<Cmd>wincmd h<CR>]], { desc = "Focus left window (Explorer)" })
+keymap("t", "<C-l>", [[<Cmd>wincmd l<CR>]], { desc = "Focus right window" })
+keymap("t", "<C-w>", [[<C-\><C-n><C-w>]], { desc = "Window command from terminal" })
+
+-- Terminal mode: easily escape terminal insert mode with Esc Esc to scroll/copy
+keymap("t", "<Esc><Esc>", [[<C-\><C-n>]], { desc = "Exit terminal mode to scroll/copy" })
 
 -----------------------------------------------------------
 -- Editor Tabs Navigation (Bufferline)
@@ -211,10 +219,13 @@ local function show_cheatsheet()
         "    ds\"                 Delete surrounding double quotes",
         "",
         "  [ TERMINAL & TABS ]",
-        "    Ctrl + `  or  Ctrl+j Toggle bottom integrated terminal",
+        "    Alt + t   or  Ctrl+` Open / Hide (Toggle) terminal",
+        "    Ctrl + k            Jump from Terminal UP to Editor (keep open)",
+        "    Ctrl + j            Jump from Editor DOWN to Terminal",
+        "    Esc Esc             Exit terminal input mode (scroll/copy text)",
         "    <Space>tf           Open floating terminal window",
         "    Tab / Shift + Tab   Switch to next / previous open tab",
-        "    Ctrl + h/j/k/l      Navigate between split panes (left/down/up/right)",
+        "    Ctrl + h/j/k/l      Navigate between splits / file explorer",
         "",
         "  [ CODE INTELLIGENCE & LSP ]",
         "    F2        or  <Space>cr Rename symbol project-wide",
